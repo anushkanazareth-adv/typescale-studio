@@ -5,7 +5,7 @@ type PreviewProps = { steps: ScaleStep[]; text: string; heading: string; body: s
 
 export function TypeScale({ steps, text, heading, body, copy }: PreviewProps) {
   return <section className="scale-list" aria-label="Generated type scale">{steps.map((step, i) => <div className="scale-row" key={step.key}>
-    <div className="step-meta"><div className="step-title"><span className="step-index">{String(i + 1).padStart(2, '0')}</span><strong>{step.name}</strong></div><div className="step-details">{step.px}px <span>/</span> {step.rem}rem <span>·</span> {step.lineHeight} lh</div></div>
+    <div className="step-meta"><div className="step-title"><span className="step-index">{String(i + 1).padStart(2, '0')}</span><strong>{step.name}</strong></div><div className="step-details">{step.px}px <span>/</span> {step.rem}rem <span>·</span> {step.lineHeight} lh</div>{step.px < 14 && <span className="size-warning">{'Small text (<14px)'}</span>}</div>
     <div className="sample" style={{ fontFamily: `'${i < 5 ? heading : body}', sans-serif`, fontSize: step.fluid, lineHeight: step.lineHeight, fontWeight: i < 5 ? 600 : 400 }}>{text || 'Your preview text goes here.'}</div>
     <button className="copy-icon" title={`Copy ${step.name} CSS`} aria-label={`Copy ${step.name} CSS`} onClick={() => copy(`font-family: '${i < 5 ? heading : body}', sans-serif;\nfont-size: ${step.fluid};\nline-height: ${step.lineHeight};`, `${step.name} CSS copied`)}><Copy size={15}/></button>
   </div>)}</section>

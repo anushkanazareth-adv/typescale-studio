@@ -22,6 +22,6 @@ export function Controls({ base, setBase, ratio, setRatio, pairing, setPairing, 
       <div className="control-group"><div className="label-row"><label htmlFor="preview-text">Preview text</label><span className="optional">EDITABLE</span></div><textarea id="preview-text" rows={3} value={text} onChange={(e) => setText(e.target.value)} maxLength={160}/><p className="help">Make it yours with a line of your own.</p></div>
       <div className="control-group theme-group"><div><label>Preview theme</label><p className="help">Set the mood for your canvas.</p></div><div className="theme-toggle" aria-label="Preview theme"><button onClick={() => setDark(false)} className={!dark ? 'selected' : ''} aria-pressed={!dark} aria-label="Light preview"><Sun size={16}/></button><button onClick={() => setDark(true)} className={dark ? 'selected' : ''} aria-pressed={dark} aria-label="Dark preview"><Moon size={15}/></button></div></div>
     </div>
-    <div className="sidebar-footer"><span className="footer-dot"/> Made for the details <span className="footer-version">V 1.0</span></div>
+    <footer className="sidebar-footer">Designed &amp; Built by Anushka Nazareth</footer>
   </aside>
 }
